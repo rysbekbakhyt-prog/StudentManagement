@@ -26,11 +26,17 @@ def show_students():
 
 def search_student():
     student_id = input("Enter Student ID: ")
+
+    found = False
+
     for student in students:
         if student.student_id == student_id:
             print(student.display())
-            return
-    print("Student not found!")
+            found = True
+            break
+
+    if not found:
+        print("Student not found!")
 
 def menu():
     while True:
