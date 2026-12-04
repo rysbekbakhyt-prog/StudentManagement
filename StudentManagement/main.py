@@ -38,6 +38,7 @@ def menu():
         print("1. Add student")
         print("2. Show students")
         print("3. Search student")
+        print("4. Calculate average GPA")
         print("0. Exit")
         choice = input("Choose option: ")
         if choice == "1":
@@ -46,14 +47,14 @@ def menu():
             show_students()
         elif choice == "3":
             search_student()
+        elif choice == "4":
+            calculate_average_gpa()
         elif choice == "0":
             print("Program finished.")
             break
         else:
             print("Invalid choice!")
 
-if __name__ == "__main__":
-    menu()
 def calculate_average_gpa():
     if not students:
         print("No students available!")
