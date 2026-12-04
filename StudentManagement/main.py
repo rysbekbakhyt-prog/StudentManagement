@@ -61,3 +61,7 @@ def calculate_average_gpa():
         return
     average = sum(s.gpa for s in students) / len(students)
     print(f"Average GPA: {average:.2f}")
+
+
+if __name__ == "__main__":
+    menu()
