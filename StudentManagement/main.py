@@ -1,0 +1,62 @@
+from student import Student
+
+students = []
+
+def add_student():
+    student_id = input("Student ID: ")
+    name = input("Student name: ")
+    group = input("Group: ")
+    gpa = float(input("GPA: "))
+    if any(s.student_id == student_id for s in students):
+        print("This ID already exists!")
+        return
+    if not 0 <= gpa <= 4:
+        print("GPA must be between 0 and 4!")
+        return
+    student = Student(student_id, name, group, gpa)
+    students.append(student)
+    print("Student added successfully!")
+
+def show_students():
+    if not students:
+        print("Student list is empty!")
+        return
+    for student in students:
+        print(student.display())
+
+def search_student():
+    student_id = input("Enter Student ID: ")
+    for student in students:
+        if student.student_id == student_id:
+            print(student.display())
+            return
+    print("Student not found!")
+
+def menu():
+    while True:
+        print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+        print("1. Add student")
+        print("2. Show students")
+        print("3. Search student")
+        print("0. Exit")
+        choice = input("Choose option: ")
+        if choice == "1":
+            add_student()
+        elif choice == "2":
+            show_students()
+        elif choice == "3":
+            search_student()
+        elif choice == "0":
+            print("Program finished.")
+            break
+        else:
+            print("Invalid choice!")
+
+if __name__ == "__main__":
+    menu()
+def calculate_average_gpa():
+    if not students:
+        print("No students available!")
+        return
+    average = sum(s.gpa for s in students) / len(students)
+    print(f"Average GPA: {average:.2f}")
